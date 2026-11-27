@@ -65,11 +65,11 @@ void set_default_settings(void)
   //Reset UART to 9600bps
   setting_uart_speed = 9600;
 
-  //Reset to pounds as our unit of measure
-  setting_units = UNITS_LBS;
+  //Reset to kilograms as our unit of measure
+  setting_units = UNITS_KG;
 
-  //Reset report rate to 2Hz
-  setting_report_rate = 500;
+  //Reset report rate to once every 30 seconds
+  setting_report_rate = 30000;
 
   //Reset calibration factor
   setting_calibration_factor = 1000;
@@ -99,7 +99,7 @@ void set_default_settings(void)
   setting_serial_trigger_enable = false;
 
   //Reset raw reading
-  setting_raw_reading_enable = false;
+  setting_raw_reading_enable = true;
 
   //Reset trigger character
   setting_trigger_character = '!';
@@ -184,7 +184,7 @@ void readSystemSettings(void)
   setting_units = EEPROM.read(LOCATION_MASS_UNITS);
   if (setting_units > 1)
   {
-    setting_units = UNITS_LBS; //Default to lbs
+    setting_units = UNITS_KG; //Default to kg
     EEPROM.write(LOCATION_MASS_UNITS, setting_units);
   }
 
@@ -192,7 +192,7 @@ void readSystemSettings(void)
   setting_report_rate = readBytes(LOCATION_REPORT_RATE_MSB, sizeof(setting_report_rate));
   if (setting_report_rate == 0xFFFF)
   {
-    setting_report_rate = 200; //Default to 200ms
+    setting_report_rate = 30000; //Default to 30 seconds
     writeBytes(LOCATION_REPORT_RATE_MSB, setting_report_rate, sizeof(setting_report_rate));
   }
 
@@ -272,7 +272,7 @@ void readSystemSettings(void)
   setting_raw_reading_enable = EEPROM.read(LOCATION_RAW_READING_ENABLE);
   if (setting_raw_reading_enable > 1)
   {
-    setting_raw_reading_enable = false; //Default to false
+    setting_raw_reading_enable = true; //Default to true
     EEPROM.write(LOCATION_RAW_READING_ENABLE, setting_raw_reading_enable);
   }
 
